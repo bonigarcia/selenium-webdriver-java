@@ -89,7 +89,7 @@ ext {
     wdmVersion = "6.4.0"
 
     htmlunitVersion = "4.13.0"
-    awaitilityVersion = "4.3.0"
+    awaitilityVersion = "4.4.0"
     browsermobVersion = "2.1.5"
     zapclientVersion = "1.17.0"
     axelVersion = "4.14.1"
