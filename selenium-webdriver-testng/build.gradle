@@ -94,7 +94,7 @@ ext {
     zapclientVersion = "1.17.0"
     axelVersion = "4.14.1"
     selenideVersion = "7.19.3"
-    datafakerVersion = "2.7.0"
+    datafakerVersion = "3.0.0"
     extentreportsVersion = "5.1.2"
     cucumberVersion = "8.1.0"
     springBootVersion = "4.2.0"
