@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ master ]
   workflow_dispatch:
+  schedule:
+    # Runs on master before Dependabot (~06:00 UTC) to refresh the dependency
+    # caches. Pushes made by auto-merge (GITHUB_TOKEN) do not trigger workflows,
+    # so without this, caches are never saved on master and every PR downloads
+    # everything from Maven Central (causing HTTP 429 rate limiting)
+    - cron: "0 4 * * *"
 
 jobs:
   tests:
@@ -28,7 +34,20 @@ jobs:
       with:
         distribution: temurin
         java-version: ${{ matrix.java }}
-        cache: ${{ matrix.build-tool == 'mvn' && 'maven' || 'gradle' }}
+
+    - name: Cache Maven repository
+      if: matrix.build-tool == 'mvn'
+      uses: actions/cache@v6
+      with:
+        path: ~/.m2/repository
+        key: ${{ runner.os }}-maven-${{ matrix.project }}-${{ hashFiles('**/pom.xml') }}
+        restore-keys: |
+          ${{ runner.os }}-maven-${{ matrix.project }}-
+          ${{ runner.os }}-maven-
+
+    - name: Set up Gradle
+      if: matrix.build-tool == 'gradle'
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Prepare browser environment on Linux
       if: matrix.os == 'ubuntu-latest'
@@ -85,4 +104,6 @@ jobs:
           xvfb-run \
             --auto-servernum \
             --server-args="-screen 0 1920x1080x24 -ac" \
-            ./gradlew test
+            ./gradlew test \
+              -Dorg.gradle.internal.repository.max.retries=6 \
+              -Dorg.gradle.internal.repository.initial.backoff=10000
