@@ -92,7 +92,7 @@ ext {
     selenideVersion = "7.19.3"
     browserupProxyVersion = "2.1.2"
 
-    datafakerVersion = "2.7.0"
+    datafakerVersion = "3.0.0"
     extentreportsVersion = "5.1.2"
     cucumberVersion = "8.1.0"
     springBootVersion = "4.2.0"
