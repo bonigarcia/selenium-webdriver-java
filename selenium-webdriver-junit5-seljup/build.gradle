@@ -96,7 +96,7 @@ ext {
     extentreportsVersion = "5.1.2"
     cucumberVersion = "8.1.0"
     springBootVersion = "4.2.0"
-    appiumVersion = "11.0.0"
+    appiumVersion = "11.1.0"
     restAssuredVersion = "7.0.0"
 }
 
