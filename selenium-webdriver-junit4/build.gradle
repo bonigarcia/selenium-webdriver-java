@@ -91,6 +91,7 @@ ext {
     datafakerVersion = "3.0.0"
     extentreportsVersion = "5.1.2"
     cucumberVersion = "8.1.0"
+    cucumberQueryVersion = "16.4.0"
     springBootVersion = "4.2.0"
     appiumVersion = "11.1.0"
     restAssuredVersion = "7.0.0"
@@ -130,6 +131,12 @@ dependencies {
     }
     testImplementation("io.cucumber:cucumber-java:${cucumberVersion}")
     testImplementation("io.cucumber:cucumber-junit:${cucumberVersion}")
+    constraints {
+        // Pin transitive version range to avoid fetching maven-metadata.xml (Maven Central 429 errors in CI)
+        testImplementation("io.cucumber:query") {
+            version { strictly(cucumberQueryVersion) }
+        }
+    }
     implementation("org.springframework.boot:spring-boot-starter:${springBootVersion}")
     implementation("org.springframework.boot:spring-boot-starter-web:${springBootVersion}")
     testImplementation("org.springframework.boot:spring-boot-starter-test:${springBootVersion}")
