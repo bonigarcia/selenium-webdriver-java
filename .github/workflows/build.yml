@@ -17,6 +17,7 @@ jobs:
   tests:
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         project: [ junit4, junit5, junit5-seljup, testng ]
         build-tool: [ mvn, gradle ]
@@ -81,6 +82,19 @@ jobs:
         max_attempts: 3
         retry_wait_seconds: 60
         command: |
+          mkdir -p ~/.m2
+          cat << 'EOF' > ~/.m2/settings.xml
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <name>GCS Maven Central mirror</name>
+                <url>https://maven-central.storage-download.googleapis.com/maven2</url>
+                <mirrorOf>central</mirrorOf>
+              </mirror>
+            </mirrors>
+          </settings>
+          EOF
           cd selenium-webdriver-${{ matrix.project }}
           xvfb-run \
             --auto-servernum \
@@ -99,6 +113,15 @@ jobs:
         max_attempts: 3
         retry_wait_seconds: 60
         command: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          allprojects {
+            repositories {
+              maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+              mavenCentral()
+            }
+          }
+          EOF
           cd selenium-webdriver-${{ matrix.project }}
           chmod +x gradlew
           xvfb-run \
