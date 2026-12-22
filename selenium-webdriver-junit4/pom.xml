@@ -25,7 +25,7 @@
         <datafaker.version>3.0.0</datafaker.version>
         <extentreports.version>5.1.2</extentreports.version>
         <allure.version>3.2.0</allure.version>
-        <allure-maven.version>3.2.0</allure-maven.version>
+        <allure-maven.version>3.2.1</allure-maven.version>
         <cucumber.version>8.1.0</cucumber.version>
         <spring-boot.version>4.2.1</spring-boot.version>
         <appium.version>11.1.0</appium.version>
