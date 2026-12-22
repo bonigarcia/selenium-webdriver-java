@@ -29,7 +29,7 @@
         <cucumber.version>8.1.0</cucumber.version>
         <spring-boot.version>4.2.1</spring-boot.version>
         <appium.version>11.1.0</appium.version>
-        <rest-assured.version>7.0.0</rest-assured.version>
+        <rest-assured.version>7.0.1</rest-assured.version>
 
         <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 
