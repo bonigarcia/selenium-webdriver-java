@@ -6,6 +6,10 @@ updates:
     interval: daily
     time: '06:00'
   open-pull-requests-limit: 99
+  ignore:
+    # TestNG 7.13.0 breaks skipped tests under JUnit Platform ("Self-suppression not permitted")
+    - dependency-name: "org.testng:testng"
+      versions: ["7.13.0"]
 
 - package-ecosystem: gradle
   directory: "/"
@@ -13,6 +17,10 @@ updates:
     interval: daily
     time: '06:00'
   open-pull-requests-limit: 99
+  ignore:
+    # TestNG 7.13.0 breaks skipped tests under JUnit Platform ("Self-suppression not permitted")
+    - dependency-name: "org.testng:testng"
+      versions: ["7.13.0"]
 
 - package-ecosystem: github-actions
   directory: "/"
