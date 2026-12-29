@@ -89,7 +89,8 @@ jobs:
               -Daether.connector.http.retryHandler.count=6 \
               -Daether.connector.http.retryHandler.interval=10000 \
               -Daether.connector.http.retryHandler.intervalMax=120000 \
-              -Daether.connector.http.retryHandler.serviceUnavailable=429,503
+              -Daether.connector.http.retryHandler.serviceUnavailable=429,503 \
+              -Dsurefire.rerunFailingTestsCount=2
 
     - name: Run ${{ matrix.project }} tests with Gradle
       if: matrix.build-tool == 'gradle'
@@ -106,4 +107,5 @@ jobs:
             --server-args="-screen 0 1920x1080x24 -ac" \
             ./gradlew test \
               -Dorg.gradle.internal.repository.max.retries=6 \
-              -Dorg.gradle.internal.repository.initial.backoff=10000
+              -Dorg.gradle.internal.repository.initial.backoff=10000 \
+              -PtestRetries=2

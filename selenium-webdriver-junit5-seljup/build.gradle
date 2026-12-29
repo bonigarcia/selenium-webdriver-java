@@ -2,6 +2,7 @@ plugins {
     id "java"
     id "io.qameta.allure" version "4.3.1"
     id "org.springframework.boot" version "4.2.1"
+    id "org.gradle.test-retry" version "1.6.6"
 }
 
 jar {
@@ -16,6 +17,12 @@ compileTestJava {
 }
 
 test {
+    // Retry failed tests only when requested (e.g., -PtestRetries=2 in CI) to absorb transient network errors
+    retry {
+        maxRetries = (project.findProperty("testRetries") ?: "0").toInteger()
+        failOnPassedAfterRetry = false
+    }
+
     useJUnitPlatform() {
         if (project.hasProperty("groups")) {
             includeTags "$groups"
